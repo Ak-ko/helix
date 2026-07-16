@@ -57,13 +57,13 @@ test("init: --force overwrites config", () => {
 
 test("init: --preset express writes express skill", () => {
   const dir = withTempCwd();
-  init({ preset: "express", force: true });
+  init({ presets: ["express"], force: true });
   assert.ok(existsSync(join(dir, ".helix", "skills", "express", "SKILL.md")));
 });
 
 test("init: bad preset exits with error", () => {
   withTempCwd();
-  assert.throws(() => init({ preset: "nope" }), /Unknown preset/);
+  assert.throws(() => init({ presets: ["nope"] }), /Unknown preset/);
 });
 
 test("init: listPresets returns all 5 stacks", () => {
